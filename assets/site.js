@@ -57,7 +57,7 @@
   const themePicker = document.querySelector('.theme-picker');
   const themeColors = { obsidian: '#111410', paper: '#f7f6f0', afterglow: '#141326' };
   function setTheme(theme) {
-    if (!Object.hasOwn(themeColors, theme)) return false;
+    if (!Object.prototype.hasOwnProperty.call(themeColors, theme)) return false;
     root.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').setAttribute('content', themeColors[theme]);
     themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
@@ -92,7 +92,8 @@
     return updateMotion();
   }
   motionButton.addEventListener('click', toggleMotion);
-  preference.addEventListener('change', updateMotion);
+  if (typeof preference.addEventListener === 'function') preference.addEventListener('change', updateMotion);
+  else if (typeof preference.addListener === 'function') preference.addListener(updateMotion);
   updateMotion();
 
   const menuButton = document.querySelector('.menu-toggle');
@@ -123,7 +124,7 @@
   const topicButtons = [...document.querySelectorAll('[data-topic]')];
   const panel = document.querySelector('#question-panel');
   function selectTopic(id, moveFocus = false) {
-    if (!Object.hasOwn(topics, id)) return false;
+    if (!Object.prototype.hasOwnProperty.call(topics, id)) return false;
     const topic = topics[id];
     topicButtons.forEach(button => {
       const selected = button.dataset.topic === id;
@@ -145,6 +146,11 @@
     const related = document.querySelector('#question-related');
     related.textContent = topic.related;
     related.href = portfolio + '#' + topic.anchor;
+    panel.classList.remove('is-changing');
+    if (root.dataset.motion === 'running') {
+      void panel.offsetWidth;
+      panel.classList.add('is-changing');
+    }
     return true;
   }
   topicButtons.forEach((button, index) => {
