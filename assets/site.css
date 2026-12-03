@@ -37,5 +37,26 @@ dialog{padding:0;background:var(--surface);color:var(--ink);border:1px solid var
 @media(max-width:760px){.portrait-stage .portrait-orbits{display:block;inset:0 auto auto -5.478%;width:130.435%;height:100%;opacity:.65}.portrait-satellite{animation-duration:30s}.portrait-orbit-lines{opacity:.6}}
 @media(max-width:600px){.portrait-stage .portrait-orbits{left:-8.75%;width:225%}.atlas-hub .mobile-atlas-orbit{display:block}.atlas-hub:before{animation-duration:45s}.atlas-node:active{border-color:var(--accent);background:var(--raised)}.destination-card:active{border-color:var(--accent)}}
 
+
+/* Fixed color treatments crossfade without re-rendering or changing the source artwork. */
+:root{--portrait-backdrop:#111710;--portrait-theme-speed:.75s}
+:root[data-theme="paper"]{--portrait-backdrop:#f3f3e9}
+:root[data-theme="afterglow"]{--portrait-backdrop:#151326}
+.portrait-base{filter:grayscale(.35) sepia(.18) hue-rotate(24deg) saturate(.8) brightness(.98) contrast(1.02);opacity:1}
+.portrait-tint{opacity:0;pointer-events:none}
+.portrait-paper{filter:grayscale(1) invert(1) sepia(.18) saturate(.7) brightness(1.01) contrast(.94)}
+.portrait-afterglow{filter:grayscale(.8) sepia(.45) hue-rotate(210deg) saturate(1.4) brightness(.96) contrast(1.02)}
+.portrait-stage{background:var(--portrait-backdrop);transition:background-color var(--portrait-theme-speed) ease,border-color var(--portrait-theme-speed) ease}
+.portrait-stage>img{transition:transform .4s,opacity var(--portrait-theme-speed) ease}
+.portrait-stage .portrait-tint{position:absolute;inset:0;width:100%;height:100%}
+:root[data-theme="paper"] .portrait-base,:root[data-theme="afterglow"] .portrait-base{opacity:0}
+:root[data-theme="paper"] .portrait-paper,:root[data-theme="afterglow"] .portrait-afterglow{opacity:1}
+.themed-artwork{position:relative;isolation:isolate;width:100%;background:var(--portrait-backdrop);transition:background-color var(--portrait-theme-speed) ease}
+.themed-artwork>img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;transition:opacity var(--portrait-theme-speed) ease}
+.themed-artwork>.portrait-tint{position:absolute;inset:0;width:100%;height:100%}
+:root[data-motion="paused"]{--portrait-theme-speed:0s}
+body{transition:background-color .45s ease,color .45s ease}
+.site-header{transition:background-color .45s ease,border-color .45s ease}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal.is-ready{opacity:1;transform:none}.portrait-stage>img{transform:none}.portrait-stage .portrait-orbits{transform:none}.motion-toggle{display:none}}
 @media print{.site-header,.reading-progress,.motion-toggle,.header-controls,.hero-actions,.footer-links,dialog,.artwork-hint{display:none!important}body{background:white;color:#222}.wrap{width:100%}.section{padding-block:25px}p{color:#444}.hero{padding-top:0}.hero-intro{padding-block:20px}.hero-artwork img{max-height:200px;object-fit:contain}.hero-footnote{display:none}.atlas-layout{display:block}.atlas-board{display:none}.question-panel{border:0}.exploration-card,.destination-card{break-inside:avoid}.direction-layout{gap:30px}.reveal.is-ready{opacity:1;transform:none}.connect{padding-block:35px}.connect-actions{display:none}}
